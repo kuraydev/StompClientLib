@@ -1,0 +1,14 @@
+{
+  "pins" : [
+    {
+      "identity" : "socketrocket",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/teendream/SocketRocket",
+      "state" : {
+        "branch" : "main",
+        "revision" : "8ec1a6bd844d6df465bd58e9e0f1b3f08bbb68b2"
+      }
+    }
+  ],
+  "version" : 2
+}

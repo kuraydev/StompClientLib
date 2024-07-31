@@ -1,0 +1,4 @@
+module StompClientLib {
+    header "/Users/cdti/Documents/Work/StompClientLib/.build/arm64-apple-macosx/debug/StompClientLib.build/StompClientLib-Swift.h"
+    requires objc
+}

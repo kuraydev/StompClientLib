@@ -1,0 +1,11 @@
+{
+  "": {
+    "swift-dependencies": "/Users/cdti/Documents/Work/StompClientLib/.build/arm64-apple-macosx/debug/StompClientLibTests.build/master.swiftdeps"
+  },
+  "/Users/cdti/Documents/Work/StompClientLib/Tests/StompClientLibTests/StompClientLibTests.swift": {
+    "dependencies": "/Users/cdti/Documents/Work/StompClientLib/.build/arm64-apple-macosx/debug/StompClientLibTests.build/StompClientLibTests.d",
+    "object": "/Users/cdti/Documents/Work/StompClientLib/.build/arm64-apple-macosx/debug/StompClientLibTests.build/StompClientLibTests.swift.o",
+    "swiftmodule": "/Users/cdti/Documents/Work/StompClientLib/.build/arm64-apple-macosx/debug/StompClientLibTests.build/StompClientLibTests~partial.swiftmodule",
+    "swift-dependencies": "/Users/cdti/Documents/Work/StompClientLib/.build/arm64-apple-macosx/debug/StompClientLibTests.build/StompClientLibTests.swiftdeps"
+  }
+}

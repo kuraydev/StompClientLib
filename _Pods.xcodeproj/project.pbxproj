@@ -13,19 +13,23 @@
 		2B4D2A71C7790D5C95634F3B6870AE0C /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8B4FB972C2197590ABE2C956365E8FEF /* Foundation.framework */; };
 		47AEB8B610CEBF9024943D8C33C15755 /* CFNetwork.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 81F8530D7E9B73F4AE3351862305E079 /* CFNetwork.framework */; };
 		4B34E4FBB4139C9E9A77BD7FB18A0686 /* SRWebSocket.h in Headers */ = {isa = PBXBuildFile; fileRef = BD74F82EA2CCB617119AE5011205E40C /* SRWebSocket.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		59B707D4DCD43DD0F9F07B76 /* Pods_Pods_StompClientLib_Tests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4316ACC6F7BB5C801620CC7B /* Pods_Pods_StompClientLib_Tests.framework */; };
 		5C9B6D2B6146D944B5E45AEE4AFC3EAD /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8B4FB972C2197590ABE2C956365E8FEF /* Foundation.framework */; };
 		5DD4C95517216F0E87C24D75EAE50CC3 /* SocketRocket.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5FA45DB3EC5BD8343FDFBC53831394EE /* SocketRocket.framework */; };
 		6DBF30D0AC1BAB02D96FE152C3A3502C /* StompClientLib-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = 0074CD1F4B56501515386031F7FE6011 /* StompClientLib-dummy.m */; };
+		7366A144A764FE1BB2079324 /* Pods_StompClientLib.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AE25CBB7C64746AB81219357 /* Pods_StompClientLib.framework */; };
 		83878A94EECA802E52404A1108FFEB32 /* Pods-StompClientLib_Tests-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = 08CA697B1E5D9F5DA7B1FA7C24836754 /* Pods-StompClientLib_Tests-dummy.m */; };
 		89B5A9DFD6D27A4C404F6075B7635997 /* StompClientLib-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = 634AAE7C9B3B103AAC00224C4DE98245 /* StompClientLib-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		9502E59ED0E837FA050AD4A7AFB11B1E /* SRWebSocket.m in Sources */ = {isa = PBXBuildFile; fileRef = 0898C057D730CBD238D8673C57F96246 /* SRWebSocket.m */; };
 		AB421DE7D80F519BC1AA7C05D59E424F /* StompClientLib.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8EFF8D3A4D83FFC8C724B255F3CDF4E /* StompClientLib.swift */; };
+		B0E0878CE38F556FFC9C7B89 /* Pods_SocketRocket.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 14693DCAAAE462DC7AAA8686 /* Pods_SocketRocket.framework */; };
 		D39570908C3DCF5D8D39150D677F48F6 /* Pods-StompClientLib_Tests-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = 21BABA47C39B6DBFD04AE5242E0CC92F /* Pods-StompClientLib_Tests-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		D4A9644714E5DF928A6CE08676A5E4F4 /* Pods-StompClientLib_Example-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = BEAE87C25391C8F37B0A13124C855424 /* Pods-StompClientLib_Example-dummy.m */; };
 		EAD44EB32F1642F34935A36433D1A6A8 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8B4FB972C2197590ABE2C956365E8FEF /* Foundation.framework */; };
 		EC34B830DAFD323B2890473CF3014DB5 /* Pods-StompClientLib_Example-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = 9712015D75A8FB8A785259F215DE68FF /* Pods-StompClientLib_Example-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		ED51C24B1B3A4EA83AFE63FE8893B68E /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8B4FB972C2197590ABE2C956365E8FEF /* Foundation.framework */; };
 		F02FCCF45EC7FAA8F2D80E323F734E45 /* Security.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9A1A05D822BBFB2E25D3657B831F260E /* Security.framework */; };
+		FAD785B4EB927A5FA1C9C6A7 /* Pods_Pods_StompClientLib_Example.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3D4AAC2A5AB902AD61DFE34C /* Pods_Pods_StompClientLib_Example.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -64,21 +68,28 @@
 		06FA0348E6D3CA5B6645DD7838DC92D0 /* StompClientLib.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; name = StompClientLib.framework; path = StompClientLib.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		0898C057D730CBD238D8673C57F96246 /* SRWebSocket.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = SRWebSocket.m; path = SocketRocket/SRWebSocket.m; sourceTree = "<group>"; };
 		08CA697B1E5D9F5DA7B1FA7C24836754 /* Pods-StompClientLib_Tests-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "Pods-StompClientLib_Tests-dummy.m"; sourceTree = "<group>"; };
+		14693DCAAAE462DC7AAA8686 /* Pods_SocketRocket.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_SocketRocket.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		16B9767AB407DD1C6D94745A72E15562 /* Pods-StompClientLib_Example.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-StompClientLib_Example.debug.xcconfig"; sourceTree = "<group>"; };
 		1D70A861A725E2C036B47A3E99FD460B /* Pods-StompClientLib_Example.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; path = "Pods-StompClientLib_Example.modulemap"; sourceTree = "<group>"; };
 		1DAC3766AEEFAEC0D84806DB296341A5 /* StompClientLib.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; path = StompClientLib.modulemap; sourceTree = "<group>"; };
 		1F78CC2674EE988A856B1B6FC1EA15DE /* Pods-StompClientLib_Example-resources.sh */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.script.sh; path = "Pods-StompClientLib_Example-resources.sh"; sourceTree = "<group>"; };
 		21BABA47C39B6DBFD04AE5242E0CC92F /* Pods-StompClientLib_Tests-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "Pods-StompClientLib_Tests-umbrella.h"; sourceTree = "<group>"; };
+		2847323AE0D613E048CEA0B0 /* Pods-Pods-StompClientLib_Tests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Pods-StompClientLib_Tests.debug.xcconfig"; path = "Pods/Target Support Files/Pods-Pods-StompClientLib_Tests/Pods-Pods-StompClientLib_Tests.debug.xcconfig"; sourceTree = "<group>"; };
 		2D610DD16FD34911BAB325C4DD10EEB1 /* Pods_StompClientLib_Example.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; name = Pods_StompClientLib_Example.framework; path = "Pods-StompClientLib_Example.framework"; sourceTree = BUILT_PRODUCTS_DIR; };
 		37E9850CAF51231F87401C9D5963EE39 /* SocketRocket.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = SocketRocket.h; path = SocketRocket/SocketRocket.h; sourceTree = "<group>"; };
 		38A2A91FD5F99B1A8AEDC8B9AD660C62 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		3D4AAC2A5AB902AD61DFE34C /* Pods_Pods_StompClientLib_Example.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Pods_StompClientLib_Example.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		3F9D7F690521001F89A07E96A4CA2969 /* Pods-StompClientLib_Tests-acknowledgements.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-StompClientLib_Tests-acknowledgements.plist"; sourceTree = "<group>"; };
+		4316ACC6F7BB5C801620CC7B /* Pods_Pods_StompClientLib_Tests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Pods_StompClientLib_Tests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		4B25B68109E2B8C5B35F0A73504F1705 /* SocketRocket.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; path = SocketRocket.modulemap; sourceTree = "<group>"; };
 		538737BED43BD8F031C86732CC75CB81 /* SocketRocket-prefix.pch */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "SocketRocket-prefix.pch"; sourceTree = "<group>"; };
 		599AAA7892FDB3B2153C7652091BA5B7 /* StompClientLib.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = StompClientLib.xcconfig; sourceTree = "<group>"; };
+		5A524BD31D452FD3520DE96F /* Pods-SocketRocket.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-SocketRocket.release.xcconfig"; path = "Pods/Target Support Files/Pods-SocketRocket/Pods-SocketRocket.release.xcconfig"; sourceTree = "<group>"; };
+		5E1084A4AB6899BD63AEA053 /* Pods-StompClientLib.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-StompClientLib.debug.xcconfig"; path = "Pods/Target Support Files/Pods-StompClientLib/Pods-StompClientLib.debug.xcconfig"; sourceTree = "<group>"; };
 		5FA45DB3EC5BD8343FDFBC53831394EE /* SocketRocket.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = SocketRocket.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		6006CA1202529404CCB0FA1975B10213 /* SocketRocket-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "SocketRocket-umbrella.h"; sourceTree = "<group>"; };
 		634AAE7C9B3B103AAC00224C4DE98245 /* StompClientLib-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "StompClientLib-umbrella.h"; sourceTree = "<group>"; };
+		66651B2AE04A623E7D580AA5 /* Pods-Pods-StompClientLib_Example.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Pods-StompClientLib_Example.debug.xcconfig"; path = "Pods/Target Support Files/Pods-Pods-StompClientLib_Example/Pods-Pods-StompClientLib_Example.debug.xcconfig"; sourceTree = "<group>"; };
 		74ADCE8C63EC7114A7255AA12AEF50D5 /* StompClientLib-prefix.pch */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "StompClientLib-prefix.pch"; sourceTree = "<group>"; };
 		7932176CAC4E66CD1DF6CF8B352798BC /* SocketRocket-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "SocketRocket-dummy.m"; sourceTree = "<group>"; };
 		7FA6E6B2C39374C4931C72502DACE92E /* Pods-StompClientLib_Tests-acknowledgements.markdown */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; path = "Pods-StompClientLib_Tests-acknowledgements.markdown"; sourceTree = "<group>"; };
@@ -90,10 +101,13 @@
 		9712015D75A8FB8A785259F215DE68FF /* Pods-StompClientLib_Example-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "Pods-StompClientLib_Example-umbrella.h"; sourceTree = "<group>"; };
 		9A1A05D822BBFB2E25D3657B831F260E /* Security.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Security.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS10.3.sdk/System/Library/Frameworks/Security.framework; sourceTree = DEVELOPER_DIR; };
 		9A33F57D14BABB8E67F58C0FCF2D7CF8 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		9DE56C57DE827E7C4B9FE9F2 /* Pods-StompClientLib.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-StompClientLib.release.xcconfig"; path = "Pods/Target Support Files/Pods-StompClientLib/Pods-StompClientLib.release.xcconfig"; sourceTree = "<group>"; };
 		9E5C013CFD3498C6DA4D139EE72CABC0 /* Pods-StompClientLib_Tests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-StompClientLib_Tests.debug.xcconfig"; sourceTree = "<group>"; };
 		9FAFC896148BAC2B2B61C2F118AFF3FB /* SocketRocket.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = SocketRocket.xcconfig; sourceTree = "<group>"; };
 		A9088978D29A95C02A633E1726866085 /* Pods-StompClientLib_Example-frameworks.sh */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.script.sh; path = "Pods-StompClientLib_Example-frameworks.sh"; sourceTree = "<group>"; };
+		AE25CBB7C64746AB81219357 /* Pods_StompClientLib.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_StompClientLib.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		B0A78EE3EE41E54285E3A7A9217696FC /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		B72E3648A09F762F7D5DDB61 /* Pods-Pods-StompClientLib_Example.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Pods-StompClientLib_Example.release.xcconfig"; path = "Pods/Target Support Files/Pods-Pods-StompClientLib_Example/Pods-Pods-StompClientLib_Example.release.xcconfig"; sourceTree = "<group>"; };
 		B74BD804C95981055BF7984B9B52972A /* Pods-StompClientLib_Example-acknowledgements.markdown */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; path = "Pods-StompClientLib_Example-acknowledgements.markdown"; sourceTree = "<group>"; };
 		B7FB240AB165387D7171E2EE786D0C21 /* SocketRocket.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; name = SocketRocket.framework; path = SocketRocket.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		BD74F82EA2CCB617119AE5011205E40C /* SRWebSocket.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = SRWebSocket.h; path = SocketRocket/SRWebSocket.h; sourceTree = "<group>"; };
@@ -101,8 +115,10 @@
 		BF798D1A9CCC4CAF5F878F248D6D405D /* Pods-StompClientLib_Example.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-StompClientLib_Example.release.xcconfig"; sourceTree = "<group>"; };
 		C32704451549EE4A2958B1869572BC2E /* Pods-StompClientLib_Tests-frameworks.sh */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.script.sh; path = "Pods-StompClientLib_Tests-frameworks.sh"; sourceTree = "<group>"; };
 		C476E6E30888F793733CFA76B788F6B2 /* Pods-StompClientLib_Tests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-StompClientLib_Tests.release.xcconfig"; sourceTree = "<group>"; };
+		C81277B3F8A5A1C5DC49D557 /* Pods-Pods-StompClientLib_Tests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Pods-StompClientLib_Tests.release.xcconfig"; path = "Pods/Target Support Files/Pods-Pods-StompClientLib_Tests/Pods-Pods-StompClientLib_Tests.release.xcconfig"; sourceTree = "<group>"; };
 		C8B05882A8B89DA588C553AE792D0F40 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		D8EFF8D3A4D83FFC8C724B255F3CDF4E /* StompClientLib.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = StompClientLib.swift; path = StompClientLib/Classes/StompClientLib.swift; sourceTree = "<group>"; };
+		DAD128368547C6FEFB3639D9 /* Pods-SocketRocket.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-SocketRocket.debug.xcconfig"; path = "Pods/Target Support Files/Pods-SocketRocket/Pods-SocketRocket.debug.xcconfig"; sourceTree = "<group>"; };
 		DFFBA7603B41606742AE3186F18067BB /* Pods-StompClientLib_Tests.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; path = "Pods-StompClientLib_Tests.modulemap"; sourceTree = "<group>"; };
 		F75F60FEBE69F53F87AF7AB64BBD07D2 /* Pods-StompClientLib_Tests-resources.sh */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.script.sh; path = "Pods-StompClientLib_Tests-resources.sh"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -113,6 +129,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				ED51C24B1B3A4EA83AFE63FE8893B68E /* Foundation.framework in Frameworks */,
+				FAD785B4EB927A5FA1C9C6A7 /* Pods_Pods_StompClientLib_Example.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -123,6 +140,7 @@
 				47AEB8B610CEBF9024943D8C33C15755 /* CFNetwork.framework in Frameworks */,
 				5C9B6D2B6146D944B5E45AEE4AFC3EAD /* Foundation.framework in Frameworks */,
 				F02FCCF45EC7FAA8F2D80E323F734E45 /* Security.framework in Frameworks */,
+				B0E0878CE38F556FFC9C7B89 /* Pods_SocketRocket.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -132,6 +150,7 @@
 			files = (
 				2B4D2A71C7790D5C95634F3B6870AE0C /* Foundation.framework in Frameworks */,
 				5DD4C95517216F0E87C24D75EAE50CC3 /* SocketRocket.framework in Frameworks */,
+				7366A144A764FE1BB2079324 /* Pods_StompClientLib.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -140,6 +159,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				EAD44EB32F1642F34935A36433D1A6A8 /* Foundation.framework in Frameworks */,
+				59B707D4DCD43DD0F9F07B76 /* Pods_Pods_StompClientLib_Tests.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -151,6 +171,10 @@
 			children = (
 				5FA45DB3EC5BD8343FDFBC53831394EE /* SocketRocket.framework */,
 				888B4F781E1372B03D0269A2918E530A /* iOS */,
+				3D4AAC2A5AB902AD61DFE34C /* Pods_Pods_StompClientLib_Example.framework */,
+				4316ACC6F7BB5C801620CC7B /* Pods_Pods_StompClientLib_Tests.framework */,
+				14693DCAAAE462DC7AAA8686 /* Pods_SocketRocket.framework */,
+				AE25CBB7C64746AB81219357 /* Pods_StompClientLib.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -177,6 +201,14 @@
 			isa = PBXGroup;
 			children = (
 				8DC3187DB7279173E5C52E8BE8D2FEB1 /* SocketRocket */,
+				66651B2AE04A623E7D580AA5 /* Pods-Pods-StompClientLib_Example.debug.xcconfig */,
+				B72E3648A09F762F7D5DDB61 /* Pods-Pods-StompClientLib_Example.release.xcconfig */,
+				2847323AE0D613E048CEA0B0 /* Pods-Pods-StompClientLib_Tests.debug.xcconfig */,
+				C81277B3F8A5A1C5DC49D557 /* Pods-Pods-StompClientLib_Tests.release.xcconfig */,
+				DAD128368547C6FEFB3639D9 /* Pods-SocketRocket.debug.xcconfig */,
+				5A524BD31D452FD3520DE96F /* Pods-SocketRocket.release.xcconfig */,
+				5E1084A4AB6899BD63AEA053 /* Pods-StompClientLib.debug.xcconfig */,
+				9DE56C57DE827E7C4B9FE9F2 /* Pods-StompClientLib.release.xcconfig */,
 			);
 			name = Pods;
 			sourceTree = "<group>";
@@ -343,6 +375,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 1A70EF65271882F830E6C529F8994DF6 /* Build configuration list for PBXNativeTarget "SocketRocket" */;
 			buildPhases = (
+				38BFE4E76BA2182A93BAEB41 /* [CP] Check Pods Manifest.lock */,
 				84CA4A58728613205F5B0E1706D1BCBB /* Sources */,
 				525807D8C19FBFFBB75564EA0924BE4B /* Frameworks */,
 				7461DE9EE4D27D0E2BB29EBFDD0B5F38 /* Headers */,
@@ -360,6 +393,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 8A7900F1505A31A4D833E2F71291DFB8 /* Build configuration list for PBXNativeTarget "StompClientLib" */;
 			buildPhases = (
+				48C47F82D8C52AF4345697E7 /* [CP] Check Pods Manifest.lock */,
 				184542DDEC182FD17886D9B9BCB22F06 /* Sources */,
 				6922A9995258DA1711A6B257621048C5 /* Frameworks */,
 				2E2F1ADF18F987AE5CC64FC57CAEE3EB /* Headers */,
@@ -378,6 +412,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = B22FDC27B3F4B1A3CBEC79CFBF71669E /* Build configuration list for PBXNativeTarget "Pods-StompClientLib_Tests" */;
 			buildPhases = (
+				22E591A1663E91B5908C82A9 /* [CP] Check Pods Manifest.lock */,
 				9A8F2DED762FB3892DF9D708178F3BE2 /* Sources */,
 				E95E3EBDF7DC4395A9BB91836FD8251C /* Frameworks */,
 				34F0F66D2BB4320A6026DFD12B322E21 /* Headers */,
@@ -396,6 +431,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 07181177DE41618207315F320F70293A /* Build configuration list for PBXNativeTarget "Pods-StompClientLib_Example" */;
 			buildPhases = (
+				E5A50614F48E87F55B967B0E /* [CP] Check Pods Manifest.lock */,
 				771B8E9F52C66EFDF22BC4FB64301DF5 /* Sources */,
 				108D7A79C55113F77B2134AA052C21A4 /* Frameworks */,
 				85E1FDAA103892D901FB2772B199BE21 /* Headers */,
@@ -420,7 +456,7 @@
 				LastSwiftUpdateCheck = 0830;
 				LastUpgradeCheck = 0700;
 			};
-			buildConfigurationList = 2D8E8EC45A3A1A1D94AE762CB5028504 /* Build configuration list for PBXProject "Pods" */;
+			buildConfigurationList = 2D8E8EC45A3A1A1D94AE762CB5028504 /* Build configuration list for PBXProject "_Pods" */;
 			compatibilityVersion = "Xcode 3.2";
 			developmentRegion = English;
 			hasScannedForEncodings = 0;
@@ -439,6 +475,97 @@
 			);
 		};
 /* End PBXProject section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		22E591A1663E91B5908C82A9 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-Pods-StompClientLib_Tests-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		38BFE4E76BA2182A93BAEB41 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-SocketRocket-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		48C47F82D8C52AF4345697E7 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-StompClientLib-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		E5A50614F48E87F55B967B0E /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-Pods-StompClientLib_Example-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		184542DDEC182FD17886D9B9BCB22F06 /* Sources */ = {
@@ -898,7 +1025,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		2D8E8EC45A3A1A1D94AE762CB5028504 /* Build configuration list for PBXProject "Pods" */ = {
+		2D8E8EC45A3A1A1D94AE762CB5028504 /* Build configuration list for PBXProject "_Pods" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				E4B68EE12B21C47CB798D9B1ECA6D7A7 /* Debug */,

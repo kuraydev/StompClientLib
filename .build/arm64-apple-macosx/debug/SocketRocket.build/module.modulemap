@@ -1,0 +1,4 @@
+module SocketRocket {
+    header "/Users/cdti/Documents/Work/StompClientLib/.build/arm64-apple-macosx/debug/SocketRocket.build/SocketRocket-Swift.h"
+    requires objc
+}
