@@ -18,12 +18,7 @@ let package = Package(
         .target(
             name: "StompClientLib",
             dependencies: ["SocketRocket"],
-            path: "Sources/StompClientLib",
-            exclude: ["Classes/Info.plist"], // Exclude Info.plist if present
-            publicHeadersPath: "include", // Add this if you have public headers
-            cSettings: [
-                .headerSearchPath("Classes") // Add header search paths if needed
-            ]
+            path: "Sources/StompClientLib"
         ),
         .testTarget(
             name: "StompClientLibTests",
