@@ -26,8 +26,6 @@ jobs:
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
-      - name: Select Xcode
-        run: sudo xcode-select -switch /Applications/Xcode_16.app
       - name: Lint podspec
         run: pod lib lint StompClientLib.podspec --allow-warnings
 
@@ -36,11 +34,16 @@ jobs:
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
-      - name: Select Xcode
-        run: sudo xcode-select -switch /Applications/Xcode_16.app
       - name: Install pods
         working-directory: StompClientLibExample
         run: pod install --repo-update
+      - name: Select an available iOS simulator
+        id: sim
+        run: |
+          UDID=$(xcrun simctl list devices available | grep -m1 -E "iPhone" | grep -oE "[0-9A-Fa-f-]{36}")
+          if [ -z "$UDID" ]; then echo "No iOS simulator available"; xcrun simctl list devices; exit 1; fi
+          echo "Using simulator $UDID"
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
       - name: Build & test
         working-directory: StompClientLibExample
         run: |
@@ -49,6 +52,6 @@ jobs:
             -workspace StompClientLibExample.xcworkspace \
             -scheme StompClientLibExample \
             -sdk iphonesimulator \
-            -destination 'platform=iOS Simulator,name=iPhone 16' \
+            -destination "id=${{ steps.sim.outputs.udid }}" \
             -configuration Debug \
             CODE_SIGNING_ALLOWED=NO
