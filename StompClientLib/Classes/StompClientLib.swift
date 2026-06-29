@@ -1,69 +1,23 @@
 //
-//  StompClient.swift
-//  Pods
+//  StompClientLib.swift
+//  StompClientLib
 //
 //  Created by Kuray (FreakyCoder)
 //  Created at July 07, 2017
-//  Updated at March 07, 2021
 //
 
-import UIKit
+import Foundation
 import SocketRocket
-
-struct StompCommands {
-    // Basic Commands
-    static let commandConnect = "CONNECT"
-    static let commandSend = "SEND"
-    static let commandSubscribe = "SUBSCRIBE"
-    static let commandUnsubscribe = "UNSUBSCRIBE"
-    static let commandBegin = "BEGIN"
-    static let commandCommit = "COMMIT"
-    static let commandAbort = "ABORT"
-    static let commandAck = "ACK"
-    static let commandDisconnect = "DISCONNECT"
-    static let commandPing = "\n"
-    
-    static let controlChar = String(format: "%C", arguments: [0x00])
-    
-    // Ack Mode
-    static let ackClientIndividual = "client-individual"
-    static let ackClient = "client"
-    static let ackAuto = "auto"
-    // Header Commands
-    static let commandHeaderReceipt = "receipt"
-    static let commandHeaderDestination = "destination"
-    static let commandHeaderDestinationId = "id"
-    static let commandHeaderContentLength = "content-length"
-    static let commandHeaderContentType = "content-type"
-    static let commandHeaderAck = "ack"
-    static let commandHeaderTransaction = "transaction"
-    static let commandHeaderMessageId = "id"
-    static let commandHeaderSubscription = "subscription"
-    static let commandHeaderDisconnected = "disconnected"
-    static let commandHeaderHeartBeat = "heart-beat"
-    static let commandHeaderAcceptVersion = "accept-version"
-    // Header Response Keys
-    static let responseHeaderSession = "session"
-    static let responseHeaderReceiptId = "receipt-id"
-    static let responseHeaderErrorMessage = "message"
-    // Frame Response Keys
-    static let responseFrameConnected = "CONNECTED"
-    static let responseFrameMessage = "MESSAGE"
-    static let responseFrameReceipt = "RECEIPT"
-    static let responseFrameError = "ERROR"
-}
-
-public enum StompAckMode {
-    case AutoMode
-    case ClientMode
-    case ClientIndividualMode
-}
 
 // Fundamental Protocols
 @objc
-public protocol StompClientLibDelegate: class {
-    func stompClient(client: StompClientLib!, didReceiveMessageWithJSONBody jsonBody: AnyObject?, akaStringBody stringBody: String?, withHeader header:[String:String]?, withDestination destination: String)
-    
+public protocol StompClientLibDelegate: AnyObject {
+    func stompClient(client: StompClientLib!,
+                     didReceiveMessageWithJSONBody jsonBody: AnyObject?,
+                     akaStringBody stringBody: String?,
+                     withHeader header: [String: String]?,
+                     withDestination destination: String)
+
     func stompClientDidDisconnect(client: StompClientLib!)
     func stompClientDidConnect(client: StompClientLib!)
     func serverDidSendReceipt(client: StompClientLib!, withReceiptId receiptId: String)
@@ -73,6 +27,13 @@ public protocol StompClientLibDelegate: class {
 
 @objcMembers
 public class StompClientLib: NSObject, SRWebSocketDelegate {
+    /// When `true`, the library prints diagnostic information to the console.
+    /// Defaults to `false` so the library no longer pollutes consumer logs.
+    public static var isLoggingEnabled = false
+
+    /// Upper bound for the exponential reconnect interval, in seconds.
+    private static let maxReconnectInterval: TimeInterval = 60
+
     var socket: SRWebSocket?
     var sessionId: String?
     weak var delegate: StompClientLibDelegate?
@@ -80,21 +41,27 @@ public class StompClientLib: NSObject, SRWebSocketDelegate {
     public var connection: Bool = false
     public var certificateCheckEnabled = true
     private var urlRequest: NSURLRequest?
-    
-    private var reconnectTimer : Timer?
-    
+
+    private var reconnectTimer: Timer?
+    private var reconnectAttempts = 0
+
+    private static func log(_ message: @autoclosure () -> String) {
+        if isLoggingEnabled {
+            print("StompClientLib: \(message())")
+        }
+    }
+
     public func sendJSONForDict(dict: AnyObject, toDestination destination: String) {
         do {
             let theJSONData = try JSONSerialization.data(withJSONObject: dict, options: JSONSerialization.WritingOptions())
             let theJSONText = String(data: theJSONData, encoding: String.Encoding.utf8)
-            //print(theJSONText!)
-            let header = [StompCommands.commandHeaderContentType:"application/json;charset=UTF-8"]
+            let header = [StompCommands.commandHeaderContentType: "application/json;charset=UTF-8"]
             sendMessage(message: theJSONText!, toDestination: destination, withHeaders: header, withReceipt: nil)
         } catch {
-            print("error serializing JSON: \(error)")
+            StompClientLib.log("error serializing JSON: \(error)")
         }
     }
-    
+
     public func openSocketWithURLRequest(request: NSURLRequest, delegate: StompClientLibDelegate, connectionHeaders: [String: String]? = nil) {
         self.connectionHeaders = connectionHeaders
         self.delegate = delegate
@@ -103,7 +70,7 @@ public class StompClientLib: NSObject, SRWebSocketDelegate {
         openSocket()
         self.connection = true
     }
-    
+
     private func openSocket() {
         if socket == nil || socket?.readyState == .CLOSED {
             if certificateCheckEnabled == true {
@@ -111,13 +78,13 @@ public class StompClientLib: NSObject, SRWebSocketDelegate {
             } else {
                 self.socket = SRWebSocket(urlRequest: urlRequest! as URLRequest, protocols: [], allowsUntrustedSSLCertificates: true)
             }
-            
+
             socket!.delegate = self
             socket!.open()
         }
     }
-    
-    private func closeSocket(){
+
+    private func closeSocket() {
         if let delegate = delegate {
             DispatchQueue.main.async(execute: {
                 delegate.stompClientDidDisconnect(client: self)
@@ -130,7 +97,7 @@ public class StompClientLib: NSObject, SRWebSocketDelegate {
             })
         }
     }
-    
+
     /*
      Main Connection Method to open socket
      */
@@ -138,7 +105,7 @@ public class StompClientLib: NSObject, SRWebSocketDelegate {
         if socket?.readyState == .OPEN {
             // Support for Spring Boot 2.1.x
             if connectionHeaders == nil {
-                connectionHeaders = [StompCommands.commandHeaderAcceptVersion:"1.1,1.2"]
+                connectionHeaders = [StompCommands.commandHeaderAcceptVersion: "1.1,1.2"]
             } else {
                 connectionHeaders?[StompCommands.commandHeaderAcceptVersion] = "1.1,1.2"
             }
@@ -148,111 +115,63 @@ public class StompClientLib: NSObject, SRWebSocketDelegate {
             self.openSocket()
         }
     }
-    
+
     public func webSocket(_ webSocket: SRWebSocket!, didReceiveMessage message: Any!) {
-        
-        func processString(string: String) {
-            var contents = string.components(separatedBy: "\n")
-            if contents.first == "" {
-                contents.removeFirst()
-            }
-            
-            if let command = contents.first {
-                var headers = [String: String]()
-                var body = ""
-                var hasHeaders  = false
-                
-                contents.removeFirst()
-                for line in contents {
-                    if hasHeaders == true {
-                        body += line
-                    } else {
-                        if line == "" {
-                            hasHeaders = true
-                        } else {
-                            let parts = line.components(separatedBy: ":")
-                            if let key = parts.first {
-                                headers[key] = parts.dropFirst().joined(separator: ":")
-                            }
-                        }
-                    }
-                }
-                
-                // Remove the garbage from body
-                if body.hasSuffix("\0") {
-                    body = body.replacingOccurrences(of: "\0", with: "")
-                }
-                
-                receiveFrame(command: command, headers: headers, body: body)
+        func handle(string: String) {
+            if let frame = StompFrame.decode(string) {
+                receiveFrame(command: frame.command, headers: frame.headers, body: frame.body)
             }
         }
-        
+
         if let strData = message as? NSData {
             if let msg = String(data: strData as Data, encoding: String.Encoding.utf8) {
-                processString(string: msg)
+                handle(string: msg)
             }
         } else if let str = message as? String {
-            processString(string: str)
+            handle(string: str)
         }
     }
-    
+
     public func webSocketDidOpen(_ webSocket: SRWebSocket!) {
-        print("WebSocket is connected")
+        StompClientLib.log("WebSocket is connected")
         connect()
     }
-    
+
     public func webSocket(_ webSocket: SRWebSocket!, didFailWithError error: Error!) {
-        print("didFailWithError: \(String(describing: error))")
-        
+        StompClientLib.log("didFailWithError: \(String(describing: error))")
+        // The socket failed, so we are no longer connected. Without this the
+        // auto-reconnect timer (which only fires while !isConnected) never runs.
+        connection = false
+
         if let delegate = delegate {
+            let nsError = error as NSError?
             DispatchQueue.main.async(execute: {
-                delegate.serverDidSendError(client: self, withErrorMessage: error.localizedDescription, detailedErrorMessage: error as? String)
+                delegate.serverDidSendError(client: self,
+                                            withErrorMessage: error.localizedDescription,
+                                            detailedErrorMessage: nsError?.debugDescription)
             })
         }
     }
-    
+
     public func webSocket(_ webSocket: SRWebSocket!, didCloseWithCode code: Int, reason: String!, wasClean: Bool) {
-        print("didCloseWithCode \(code), reason: \(String(describing: reason))")
+        StompClientLib.log("didCloseWithCode \(code), reason: \(String(describing: reason))")
+        // A server-initiated close means we are no longer connected (issue #123).
+        connection = false
         if let delegate = delegate {
             DispatchQueue.main.async(execute: {
                 delegate.stompClientDidDisconnect(client: self)
             })
         }
     }
-    
+
     public func webSocket(_ webSocket: SRWebSocket!, didReceivePong pongPayload: Data!) {
-        print("didReceivePong")
+        StompClientLib.log("didReceivePong")
     }
-    
+
     private func sendFrame(command: String?, header: [String: String]?, body: AnyObject?) {
         if socket?.readyState == .OPEN {
-            var frameString = ""
-            if command != nil {
-                frameString = command! + "\n"
-            }
-            
-            if let header = header {
-                for (key, value) in header {
-                    frameString += key
-                    frameString += ":"
-                    frameString += value
-                    frameString += "\n"
-                }
-            }
-            
-            if let body = body as? String {
-                frameString += "\n"
-                frameString += body
-            } else if let _ = body as? NSData {
-                
-            }
-            
-            if body == nil {
-                frameString += "\n"
-            }
-            
-            frameString += StompCommands.controlChar
-            
+            let frameString = StompFrame.encode(command: command, headers: header, body: body as? String)
+
             if socket?.readyState == .OPEN {
                 socket?.send(frameString)
             } else {
@@ -264,17 +183,11 @@ public class StompClientLib: NSObject, SRWebSocketDelegate {
             }
         }
     }
-    
+
     private func destinationFromHeader(header: [String: String]) -> String {
-        for (key, _) in header {
-            if key == "destination" {
-                let destination = header[key]!
-                return destination
-            }
-        }
-        return ""
+        return header[StompCommands.commandHeaderDestination] ?? ""
     }
-    
+
     private func dictForJSONString(jsonStr: String?) -> AnyObject? {
         if let jsonStr = jsonStr {
             do {
@@ -283,19 +196,19 @@ public class StompClientLib: NSObject, SRWebSocketDelegate {
                     return json as AnyObject
                 }
             } catch {
-                print("error serializing JSON: \(error)")
+                StompClientLib.log("error serializing JSON: \(error)")
             }
         }
         return nil
     }
-    
+
     private func receiveFrame(command: String, headers: [String: String], body: String?) {
         if command == StompCommands.responseFrameConnected {
             // Connected
             if let sessId = headers[StompCommands.responseHeaderSession] {
                 sessionId = sessId
             }
-            
+
             if let delegate = delegate {
                 DispatchQueue.main.async(execute: {
                     delegate.stompClientDidConnect(client: self)
@@ -305,7 +218,11 @@ public class StompClientLib: NSObject, SRWebSocketDelegate {
             // Response
             if let delegate = delegate {
                 DispatchQueue.main.async(execute: {
-                    delegate.stompClient(client: self, didReceiveMessageWithJSONBody: self.dictForJSONString(jsonStr: body), akaStringBody: body, withHeader: headers, withDestination: self.destinationFromHeader(header: headers))
+                    delegate.stompClient(client: self,
+                                         didReceiveMessageWithJSONBody: self.dictForJSONString(jsonStr: body),
+                                         akaStringBody: body,
+                                         withHeader: headers,
+                                         withDestination: self.destinationFromHeader(header: headers))
                 })
             }
         } else if command == StompCommands.responseFrameReceipt {   //
@@ -317,7 +234,7 @@ public class StompClientLib: NSObject, SRWebSocketDelegate {
                     })
                 }
             }
-        } else if command.count == 0 {
+        } else if command.isEmpty {
             // Pong from the server
             socket?.send(StompCommands.commandPing)
             if let delegate = delegate {
@@ -336,38 +253,38 @@ public class StompClientLib: NSObject, SRWebSocketDelegate {
             }
         }
     }
-    
+
     public func sendMessage(message: String, toDestination destination: String, withHeaders headers: [String: String]?, withReceipt receipt: String?) {
         var headersToSend = [String: String]()
         if let headers = headers {
             headersToSend = headers
         }
-        
+
         // Setting up the receipt.
         if let receipt = receipt {
             headersToSend[StompCommands.commandHeaderReceipt] = receipt
         }
-        
+
         headersToSend[StompCommands.commandHeaderDestination] = destination
-        
+
         // Setting up the content length.
         let contentLength = message.utf8.count
         headersToSend[StompCommands.commandHeaderContentLength] = "\(contentLength)"
-        
+
         // Setting up content type as plain text.
         if headersToSend[StompCommands.commandHeaderContentType] == nil {
             headersToSend[StompCommands.commandHeaderContentType] = "text/plain"
         }
         sendFrame(command: StompCommands.commandSend, header: headersToSend, body: message as AnyObject)
     }
-    
+
     /*
      Main Connection Check Method
      */
-    public func isConnected() -> Bool{
+    public func isConnected() -> Bool {
         return connection
     }
-    
+
     /*
      Main Subscribe Method with topic name
      */
@@ -375,33 +292,22 @@ public class StompClientLib: NSObject, SRWebSocketDelegate {
         connection = true
         subscribeToDestination(destination: destination, ackMode: .AutoMode)
     }
-    
+
     public func subscribeToDestination(destination: String, ackMode: StompAckMode) {
-        var ack = ""
-        switch ackMode {
-        case StompAckMode.ClientMode:
-            ack = StompCommands.ackClient
-            break
-        case StompAckMode.ClientIndividualMode:
-            ack = StompCommands.ackClientIndividual
-            break
-        default:
-            ack = StompCommands.ackAuto
-            break
-        }
+        let ack = StompFrame.ackHeaderValue(for: ackMode)
         var headers = [StompCommands.commandHeaderDestination: destination, StompCommands.commandHeaderAck: ack, StompCommands.commandHeaderDestinationId: ""]
         if destination != "" {
             headers = [StompCommands.commandHeaderDestination: destination, StompCommands.commandHeaderAck: ack, StompCommands.commandHeaderDestinationId: destination]
         }
         self.sendFrame(command: StompCommands.commandSubscribe, header: headers, body: nil)
     }
-    
+
     public func subscribeWithHeader(destination: String, withHeader header: [String: String]) {
         var headerToSend = header
         headerToSend[StompCommands.commandHeaderDestination] = destination
         sendFrame(command: StompCommands.commandSubscribe, header: headerToSend, body: nil)
     }
-    
+
     /*
      Main Unsubscribe Method with topic name
      */
@@ -411,83 +317,96 @@ public class StompClientLib: NSObject, SRWebSocketDelegate {
         headerToSend[StompCommands.commandHeaderDestinationId] = destination
         sendFrame(command: StompCommands.commandUnsubscribe, header: headerToSend, body: nil)
     }
-    
+
     public func begin(transactionId: String) {
         var headerToSend = [String: String]()
         headerToSend[StompCommands.commandHeaderTransaction] = transactionId
         sendFrame(command: StompCommands.commandBegin, header: headerToSend, body: nil)
     }
-    
+
     public func commit(transactionId: String) {
         var headerToSend = [String: String]()
         headerToSend[StompCommands.commandHeaderTransaction] = transactionId
         sendFrame(command: StompCommands.commandCommit, header: headerToSend, body: nil)
     }
-    
+
     public func abort(transactionId: String) {
         var headerToSend = [String: String]()
         headerToSend[StompCommands.commandHeaderTransaction] = transactionId
         sendFrame(command: StompCommands.commandAbort, header: headerToSend, body: nil)
     }
-    
+
     public func ack(messageId: String) {
         var headerToSend = [String: String]()
         headerToSend[StompCommands.commandHeaderMessageId] = messageId
         sendFrame(command: StompCommands.commandAck, header: headerToSend, body: nil)
     }
-    
+
     public func ack(messageId: String, withSubscription subscription: String) {
         var headerToSend = [String: String]()
         headerToSend[StompCommands.commandHeaderMessageId] = messageId
         headerToSend[StompCommands.commandHeaderSubscription] = subscription
         sendFrame(command: StompCommands.commandAck, header: headerToSend, body: nil)
     }
-    
+
     /*
      Main Disconnection Method to close the socket
      */
     public func disconnect() {
         connection = false
         var headerToSend = [String: String]()
-        headerToSend[StompCommands.commandDisconnect] = String(Int(NSDate().timeIntervalSince1970))
+        headerToSend[StompCommands.commandDisconnect] = String(Int(Date().timeIntervalSince1970))
         sendFrame(command: StompCommands.commandDisconnect, header: headerToSend, body: nil)
         // Close the socket to allow recreation
         self.closeSocket()
     }
-    
-    // Reconnect after one sec or arg, if reconnect is available
-    // TODO: MAKE A VARIABLE TO CHECK RECONNECT OPTION IS AVAILABLE OR NOT
-    public func reconnect(request: NSURLRequest, delegate: StompClientLibDelegate, connectionHeaders: [String: String] = [String: String](), time: Double = 1.0, exponentialBackoff: Bool = true){
-        if #available(iOS 10.0, *) {
-            reconnectTimer = Timer.scheduledTimer(withTimeInterval: time, repeats: true, block: { _ in
-                self.reconnectLogic(request: request, delegate: delegate
-                    , connectionHeaders: connectionHeaders)
-            })
-        } else {
-            // Fallback on earlier versions
-            // Swift >=3 selector syntax
-            //            Timer.scheduledTimer(timeInterval: 1.0, target: self, selector: #selector(self.reconnectFallback), userInfo: nil, repeats: true)
-            print("Reconnect Feature has no support for below iOS 10, it is going to be available soon!")
+
+    /// Auto reconnect after the given interval while the connection is down.
+    ///
+    /// When `exponentialBackoff` is `true` (the default) the wait between
+    /// attempts grows geometrically from `time` (1s, 2s, 4s, …) up to a 60s
+    /// cap and resets once a connection is re-established. Pass `false` to keep
+    /// the legacy fixed-interval behaviour. Call `stopReconnect()` to cancel.
+    public func reconnect(request: NSURLRequest, delegate: StompClientLibDelegate, connectionHeaders: [String: String] = [String: String](), time: Double = 1.0, exponentialBackoff: Bool = true) {
+        reconnectAttempts = 0
+        scheduleReconnect(request: request, delegate: delegate, connectionHeaders: connectionHeaders, time: time, exponentialBackoff: exponentialBackoff)
+    }
+
+    private func scheduleReconnect(request: NSURLRequest, delegate: StompClientLibDelegate, connectionHeaders: [String: String], time: Double, exponentialBackoff: Bool) {
+        reconnectTimer?.invalidate()
+        let interval: TimeInterval = exponentialBackoff
+            ? min(time * pow(2.0, Double(reconnectAttempts)), StompClientLib.maxReconnectInterval)
+            : time
+        reconnectTimer = Timer.scheduledTimer(withTimeInterval: interval, repeats: false) { [weak self] _ in
+            guard let self = self else { return }
+            if self.isConnected() {
+                self.reconnectAttempts = 0
+            } else {
+                self.reconnectAttempts += 1
+                self.reconnectLogic(request: request, delegate: delegate, connectionHeaders: connectionHeaders)
+            }
+            self.scheduleReconnect(request: request, delegate: delegate, connectionHeaders: connectionHeaders, time: time, exponentialBackoff: exponentialBackoff)
         }
     }
-    //    @objc func reconnectFallback() {
-    //        reconnectLogic(request: request, delegate: delegate, connectionHeaders: connectionHeaders)
-    //    }
-    
-    private func reconnectLogic(request: NSURLRequest, delegate: StompClientLibDelegate, connectionHeaders: [String: String] = [String: String]()){
+
+    private func reconnectLogic(request: NSURLRequest, delegate: StompClientLibDelegate, connectionHeaders: [String: String] = [String: String]()) {
         // Check if connection is alive or dead
-        if (!self.isConnected()){
-            self.checkConnectionHeader(connectionHeaders: connectionHeaders) ? self.openSocketWithURLRequest(request: request, delegate: delegate, connectionHeaders: connectionHeaders) : self.openSocketWithURLRequest(request: request, delegate: delegate)
+        guard !self.isConnected() else { return }
+        if checkConnectionHeader(connectionHeaders: connectionHeaders) {
+            openSocketWithURLRequest(request: request, delegate: delegate, connectionHeaders: connectionHeaders)
+        } else {
+            openSocketWithURLRequest(request: request, delegate: delegate)
         }
     }
-    
+
     public func stopReconnect() {
         reconnectTimer?.invalidate()
         reconnectTimer = nil
+        reconnectAttempts = 0
     }
-    
-    private func checkConnectionHeader(connectionHeaders: [String: String] = [String: String]()) -> Bool{
-        if (connectionHeaders.isEmpty){
+
+    private func checkConnectionHeader(connectionHeaders: [String: String] = [String: String]()) -> Bool {
+        if connectionHeaders.isEmpty {
             // No connection header
             return false
         } else {
@@ -495,13 +414,12 @@ public class StompClientLib: NSObject, SRWebSocketDelegate {
             return true
         }
     }
-    
+
     // Autodisconnect with a given time
-    public func autoDisconnect(time: Double){
+    public func autoDisconnect(time: Double) {
         DispatchQueue.main.asyncAfter(deadline: .now() + time) {
             // Disconnect the socket
             self.disconnect()
         }
     }
 }
-
