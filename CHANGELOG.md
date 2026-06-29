@@ -1,5 +1,59 @@
 # Changelog
 
+All notable changes to this project are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+
+- Public `StompFrame` helpers (`encode`, `decode`, `ackHeaderValue`) — the pure,
+  transport-agnostic STOMP wire-format core that backs the client and is now unit
+  tested independently of a live WebSocket.
+- `StompClientLib.isLoggingEnabled` toggle (default `false`) so the library no
+  longer prints diagnostics to consumer consoles unless opted in.
+- Real XCTest suite covering frame encode/decode (including the `:`-in-header-value
+  case), ack-mode mapping, and client defaults.
+- GitHub Actions CI (SwiftLint, `pod lib lint`, and `xcodebuild test` of the
+  example) replacing the dead Travis configuration.
+- SwiftLint configuration (`.swiftlint.yml`).
+- `CONTRIBUTING.md`, issue templates, and a pull-request template.
+
+### Changed
+
+- The pod now ships `PrivacyInfo.xcprivacy` via `resource_bundles` (previously the
+  manifest was committed but never packaged because it sat outside `source_files`).
+- Podspec `homepage`/`source` repointed to `github.com/kuraydev/StompClientLib`;
+  Swift version pinned to 5.0; `SocketRocket` dependency pinned to `~> 0.5`.
+- `protocol StompClientLibDelegate` now refines `AnyObject` instead of the
+  deprecated `class` keyword.
+- Reconnect now honours the `exponentialBackoff` parameter (previously ignored):
+  with the default `true`, the interval grows geometrically (capped at 60s) and
+  resets on reconnect. Pass `exponentialBackoff: false` for the legacy fixed
+  interval.
+- Console `print` diagnostics replaced by a gated logger (off by default).
+
+### Fixed
+
+- `serverDidSendError` now reports a real `detailedErrorMessage` on transport
+  failures; it previously always passed `nil` (`error as? String` never succeeds).
+- `connection` is now reset to `false` when the socket fails or the server closes
+  it, so `isConnected()` is accurate and auto-reconnect actually fires
+  (issues #123, #125).
+
+### Breaking (recommend a major version, e.g. 2.0.0)
+
+- Minimum deployment target raised from iOS 9.0 to iOS 12.0.
+
+---
+
+## Historical releases
+
+The entries below were auto-generated against the original `WrathChaos/StompClientLib`
+repository and are retained for reference.
+
 [Full Changelog](https://github.com/WrathChaos/StompClientLib/compare/1.3.8...HEAD)
 
 **Implemented enhancements:**
