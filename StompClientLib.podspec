@@ -9,8 +9,8 @@
 Pod::Spec.new do |s|
   s.name             = 'StompClientLib'
   s.version          = '1.4.1'
-  s.summary          = 'Simple STOMP Client library. Swift 3, 4, 4.2, 5 compatible. Objective-C Run-time compatibility'
-  s.swift_version = '4.0', '4.2', '5.0'
+  s.summary          = 'Simple STOMP client library for iOS. Swift 5 with Objective-C run-time compatibility.'
+  s.swift_versions   = ['5.0']
 
 # This description is used to generate tags and improve search results.
 #   * Think: What does it do? Why did you write it? What is the focus?
@@ -19,25 +19,23 @@ Pod::Spec.new do |s|
 #   * Finally, don't worry about the indent, CocoaPods strips it!
 
   s.description      = <<-DESC
-Simple STOMP Client library, Swift 3, 4, 4.2, 5 compatible. STOMP Protocol let the program subscribe or unsubscribe the topic. It connects the websocket and use the STOMP protocol to subscribe the topic and recieve the message, receipt or even a ping.
+Simple STOMP client library for iOS, written in Swift with Objective-C run-time compatibility. The STOMP protocol lets your app subscribe/unsubscribe to topics over a WebSocket connection and send, receive, ack, and receipt messages (STOMP 1.1 / 1.2).
                        DESC
 
-  s.homepage         = 'https://github.com/wrathchaos/StompClientLib'
+  s.homepage         = 'https://github.com/kuraydev/StompClientLib'
   # s.screenshots    = 'www.example.com/screenshots_1', 'www.example.com/screenshots_2'
   s.license          = { :type => 'MIT', :file => 'LICENSE' }
   s.author           = { 'FreakyCoder' => 'kurayogun@gmail.com' }
-  s.source           = { :git => 'https://github.com/wrathchaos/StompClientLib.git', :tag => s.version.to_s }
-  s.social_media_url = 'https://twitter.com/freakycodercom'
+  s.source           = { :git => 'https://github.com/kuraydev/StompClientLib.git', :tag => s.version.to_s }
 
-  s.ios.deployment_target = '9.0'
+  s.ios.deployment_target = '12.0'
 
   s.source_files = 'StompClientLib/Classes/**/*'
-  
-  # s.resource_bundles = {
-  #   'StompClientLib' => ['StompClientLib/Assets/*.png']
-  # }
 
-  # s.public_header_files = 'Pod/Classes/**/*.h'
-  # s.frameworks = 'UIKit', 'MapKit'
-  s.dependency 'SocketRocket'
+  # Ship the App Store privacy manifest alongside the pod.
+  s.resource_bundles = {
+    'StompClientLib' => ['StompClientLib/PrivacyInfo.xcprivacy']
+  }
+
+  s.dependency 'SocketRocket', '~> 0.5'
 end
