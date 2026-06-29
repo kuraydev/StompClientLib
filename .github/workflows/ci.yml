@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  swiftlint:
+    name: SwiftLint
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install SwiftLint
+        run: brew install swiftlint
+      - name: Run SwiftLint
+        run: swiftlint lint --strict --reporter github-actions-logging
+
+  podspec-lint:
+    name: pod lib lint
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lint podspec
+        run: pod lib lint StompClientLib.podspec --allow-warnings
+
+  test:
+    name: Build & Test (example)
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pods
+        working-directory: StompClientLibExample
+        run: pod install --repo-update
+      - name: Select an available iOS simulator
+        id: sim
+        run: |
+          UDID=$(xcrun simctl list devices available | grep -m1 -E "iPhone" | grep -oE "[0-9A-Fa-f-]{36}")
+          if [ -z "$UDID" ]; then echo "No iOS simulator available"; xcrun simctl list devices; exit 1; fi
+          echo "Using simulator $UDID"
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+      - name: Build & test
+        working-directory: StompClientLibExample
+        run: |
+          set -o pipefail
+          xcodebuild test \
+            -workspace StompClientLibExample.xcworkspace \
+            -scheme StompClientLibExample \
+            -sdk iphonesimulator \
+            -destination "id=${{ steps.sim.outputs.udid }}" \
+            -configuration Debug \
+            CODE_SIGNING_ALLOWED=NO

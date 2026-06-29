@@ -1,0 +1,49 @@
+# SwiftLint configuration for StompClientLib
+# https://github.com/realm/SwiftLint
+
+included:
+  - StompClientLib/Classes
+
+excluded:
+  - StompClientLibExample/Pods
+  - StompClientLibExample/StompClientLib.swift # stray duplicate of the library source
+
+# The public Obj-C-bridged API intentionally uses Cocoa-style names
+# (e.g. AutoMode, ClientMode) that predate Swift naming guidelines and
+# cannot be renamed without breaking the published contract.
+disabled_rules:
+  - identifier_name
+  - type_name
+  - todo
+
+opt_in_rules:
+  - empty_count
+  - closure_spacing
+  - redundant_nil_coalescing
+
+line_length:
+  warning: 200
+  error: 300
+  ignores_comments: true
+
+file_length:
+  warning: 600
+  error: 1000
+
+function_body_length:
+  warning: 80
+  error: 150
+
+type_body_length:
+  warning: 500
+  error: 700
+
+# StompFrame.decode returns a labelled (command, headers, body) tuple.
+large_tuple:
+  warning: 3
+  error: 4
+
+# receiveFrame is a flat dispatch over STOMP frame commands.
+cyclomatic_complexity:
+  warning: 15
+  error: 25

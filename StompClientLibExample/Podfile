@@ -1,5 +1,4 @@
-# Uncomment the next line to define a global platform for your project
-# platform :ios, '9.0'
+platform :ios, '12.0'
 
 target 'StompClientLibExample' do
   # Comment the next line if you don't want to use dynamic frameworks
@@ -7,8 +6,6 @@ target 'StompClientLibExample' do
 
   # Pods for StompClientLibExample
   pod 'StompClientLib', :path => '../'
-
-
 
   target 'StompClientLibExampleTests' do
     inherit! :search_paths
@@ -20,4 +17,14 @@ target 'StompClientLibExample' do
     # Pods for testing
   end
 
+end
+
+# Ensure every pod (notably SocketRocket) builds with a modern deployment
+# target so recent Xcode toolchains (which dropped libarclite) can compile them.
+post_install do |installer|
+  installer.pods_project.targets.each do |target|
+    target.build_configurations.each do |config|
+      config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '12.0'
+    end
+  end
 end
