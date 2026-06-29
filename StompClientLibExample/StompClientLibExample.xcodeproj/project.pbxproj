@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		4D7A2EDF252F0A3400C25C02 /* StompClientLib.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D7A2EDE252F0A3400C25C02 /* StompClientLib.swift */; };
+		4D7A2EE0252F0A3400C25C02 /* StompFrame.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D7A2EE1252F0A3400C25C02 /* StompFrame.swift */; };
 		4DDC24BE252EFF0200E14704 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DDC24BD252EFF0200E14704 /* AppDelegate.swift */; };
 		4DDC24C0252EFF0200E14704 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DDC24BF252EFF0200E14704 /* SceneDelegate.swift */; };
 		4DDC24C2252EFF0200E14704 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DDC24C1252EFF0200E14704 /* ViewController.swift */; };
@@ -44,6 +45,7 @@
 		2420D6AC0CC10C10A0D9CB8C /* Pods-StompClientLibExampleTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-StompClientLibExampleTests.debug.xcconfig"; path = "Target Support Files/Pods-StompClientLibExampleTests/Pods-StompClientLibExampleTests.debug.xcconfig"; sourceTree = "<group>"; };
 		4CB0E35D0539542EEC8D550E /* Pods-StompClientLibExample.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-StompClientLibExample.release.xcconfig"; path = "Target Support Files/Pods-StompClientLibExample/Pods-StompClientLibExample.release.xcconfig"; sourceTree = "<group>"; };
 		4D7A2EDE252F0A3400C25C02 /* StompClientLib.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = StompClientLib.swift; path = ../StompClientLib/Classes/StompClientLib.swift; sourceTree = "<group>"; };
+		4D7A2EE1252F0A3400C25C02 /* StompFrame.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = StompFrame.swift; path = ../StompClientLib/Classes/StompFrame.swift; sourceTree = "<group>"; };
 		4DDC24BA252EFF0200E14704 /* StompClientLibExample.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = StompClientLibExample.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		4DDC24BD252EFF0200E14704 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		4DDC24BF252EFF0200E14704 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
@@ -107,6 +109,7 @@
 			isa = PBXGroup;
 			children = (
 				4D7A2EDE252F0A3400C25C02 /* StompClientLib.swift */,
+				4D7A2EE1252F0A3400C25C02 /* StompFrame.swift */,
 				4DDC24BC252EFF0200E14704 /* StompClientLibExample */,
 				4DDC24D3252EFF0400E14704 /* StompClientLibExampleTests */,
 				4DDC24DE252EFF0400E14704 /* StompClientLibExampleUITests */,
@@ -428,6 +431,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				4D7A2EDF252F0A3400C25C02 /* StompClientLib.swift in Sources */,
+				4D7A2EE0252F0A3400C25C02 /* StompFrame.swift in Sources */,
 				4DDC24C2252EFF0200E14704 /* ViewController.swift in Sources */,
 				4DDC24BE252EFF0200E14704 /* AppDelegate.swift in Sources */,
 				4DDC24C0252EFF0200E14704 /* SceneDelegate.swift in Sources */,
